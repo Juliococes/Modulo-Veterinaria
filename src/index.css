@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  /* SurGira Core Palette */
+  --color-background: #0a0a0a;
+  --color-foreground: #ffffff;
+  --color-surface: #111111;
+  --color-primary: #167272;
+  --color-primary-hover: #0f5858;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text-muted: #888888;
+  --color-text-label: rgba(255, 255, 255, 0.6);
+  --color-error: #ef4444;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+
+  /* shadcn/ui Compatibility Variables (Forced Dark) */
+  --color-card: #111111;
+  --color-card-foreground: #ffffff;
+  --color-popover: #111111;
+  --color-popover-foreground: #ffffff;
+  --color-secondary: #0f5858;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #888888;
+  --color-accent: #167272;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-input: rgba(255, 255, 255, 0.08);
+  --color-ring: #167272;
+
+  --font-sans: 'Geist Variable', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+@layer base {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ffffff;
+    --card: #111111;
+    --card-foreground: #ffffff;
+    --popover: #111111;
+    --popover-foreground: #ffffff;
+    --primary: #167272;
+    --primary-foreground: #ffffff;
+    --secondary: #0f5858;
+    --secondary-foreground: #ffffff;
+    --muted: #1e293b;
+    --muted-foreground: #888888;
+    --accent: #167272;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgba(255, 255, 255, 0.08);
+    --ring: #167272;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    background-color: #0a0a0a !important;
+    color: #ffffff !important;
+  }
+
+  body {
+    @apply bg-background text-white font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* The Non-Negotiable Dot Grid */
+  .dot-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-surface border border-border rounded-xl;
+  }
+  
+  .hero-card {
+    @apply bg-surface border border-border rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-semibold px-4 py-2 rounded-lg transition-all flex items-center justify-center gap-2;
+  }
+
+  .text-label {
+    @apply text-text-label text-[11px] font-medium uppercase tracking-wider;
+  }
+
+  .stat-card {
+    @apply bg-surface border border-border rounded-xl p-6 flex flex-col gap-4;
+  }
+
+  .stat-label {
+    @apply flex items-center gap-2 text-text-label text-[10px] font-bold uppercase tracking-[0.1em];
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-white;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom scrollbar for horizontal lists */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));

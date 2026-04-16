@@ -1,0 +1,81 @@
+import { z } from 'zod';
+
+export const VetRecordSchema = z.object({
+  paciente: z.object({
+    id: z.string(),
+    nombre: z.string(),
+    especie: z.enum(['canino', 'felino', 'ave', 'reptil', 'roedor', 'exotico', 'otro']),
+    raza: z.string(),
+    sexo: z.enum(['macho', 'hembra']),
+    esterilizado: z.boolean(),
+    fecha_nacimiento: z.string().optional(),
+    edad_aproximada: z.string().optional(),
+    peso_kg: z.number().optional(),
+    microchip: z.string().optional(),
+    color: z.string().optional(),
+  }),
+  tutor: z.object({
+    nombre: z.string(),
+    telefono: z.string(),
+    email: z.string().email().optional(),
+    direccion: z.string().optional(),
+  }),
+  anamnesis: z.object({
+    motivo_consulta: z.string(),
+    antecedentes: z.string().optional(),
+    alimentacion: z.string().optional(),
+    ambiente: z.enum(['interior', 'exterior', 'mixto']).optional(),
+    convive_con: z.array(z.string()).default([]),
+    enfermedades_previas: z.array(z.string()).default([]),
+    cirugias_previas: z.array(z.string()).default([]),
+    alergias: z.array(z.string()).default([]),
+    medicamentos_actuales: z.array(z.string()).default([]),
+  }),
+  signos_vitales: z.array(z.object({
+    fecha: z.string(),
+    temperatura_c: z.number().optional(),
+    frecuencia_cardiaca: z.number().optional(),
+    frecuencia_respiratoria: z.number().optional(),
+    mucosas: z.enum(['rosadas', 'palidas', 'ictericas', 'cianoticas']).optional(),
+    hidratacion: z.enum(['normal', 'leve', 'moderada', 'severa']).optional(),
+    condicion_corporal: z.number().min(1).max(9).optional(),
+    peso_kg: z.number().optional(),
+    notas: z.string().optional(),
+  })).default([]),
+  vacunas: z.array(z.object({
+    tipo: z.string(),
+    fecha_aplicacion: z.string(),
+    proxima_dosis: z.string().optional(),
+    lote: z.string().optional(),
+    laboratorio: z.string().optional(),
+    profesional: z.string().optional(),
+  })).default([]),
+  desparasitacion: z.array(z.object({
+    tipo: z.enum(['interna', 'externa', 'ambas']),
+    producto: z.string(),
+    fecha: z.string(),
+    proxima_aplicacion: z.string().optional(),
+  })).default([]),
+  historial: z.array(z.object({
+    fecha: z.string(),
+    tipo: z.enum(['consulta', 'cirugia', 'emergencia', 'control', 'vacuna', 'grooming']),
+    motivo: z.string(),
+    diagnostico: z.string().optional(),
+    tratamiento: z.string().optional(),
+    profesional: z.string().optional(),
+  })).default([]),
+  planes_tratamiento: z.array(z.object({
+    fecha_inicio: z.string(),
+    descripcion: z.string(),
+    medicamentos: z.array(z.object({
+      nombre: z.string(),
+      dosis: z.string(),
+      frecuencia: z.string(),
+      duracion: z.string(),
+    })).default([]),
+    estado: z.enum(['pendiente', 'en_curso', 'completado', 'cancelado']),
+    fecha_fin: z.string().optional(),
+  })).default([]),
+});
+
+export type VetRecord = z.infer<typeof VetRecordSchema>;
